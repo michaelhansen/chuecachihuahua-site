@@ -23,3 +23,14 @@ dialog{width:min(650px,calc(100% - 32px))}
 dialog img{height:min(58vh,600px);object-fit:contain;background:#0b0a09}
 @media(max-width:1000px) and (min-width:761px){.monster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.monster-grid{grid-template-columns:1fr}.monster-overlay h3{font-size:30px}}
+
+/* Expanded Monster Files: keep each creature and Chueca in frame. */
+.monster[data-image="assets/zombie.webp"] img{object-position:50% 41%}
+.monster[data-image="assets/gray-alien.webp"] img{object-position:50% 35%}
+.monster[data-image="assets/ghost.webp"] img{object-position:50% 35%}
+.monster[data-image="assets/chupacabra.webp"] img{object-position:50% 45%}
+.monster[data-image="assets/sandown-clown.webp"] img{object-position:50% 55%}
+.monster[data-image="assets/the-rake.webp"] img{object-position:50% 50%}
+.monster[data-image="assets/cthulhu.webp"] img{object-position:50% 27%}
+.monster[data-image="assets/needlehead.webp"] img{object-position:50% 24%}
+.gallery-more{display:flex;margin:24px auto 0;min-width:210px}.gallery-more[hidden]{display:none}
