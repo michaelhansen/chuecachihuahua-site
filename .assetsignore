@@ -1,0 +1,7 @@
+# Upload only the website, not repository files or configuration.
+/*
+!/index.html
+!/style.css
+!/site.js
+!/assets/
+!/assets/**
