@@ -21,3 +21,32 @@ filters.forEach(button=>button.addEventListener('click',()=>{
 galleryMore.addEventListener('click',()=>{expandedGallery=!expandedGallery;renderMonsterGallery()});
 renderMonsterGallery();
 const dialog=document.querySelector('#monster-dialog');monsters.forEach(card=>card.addEventListener('click',()=>{document.querySelector('#dialog-image').src=card.dataset.image;document.querySelector('#dialog-image').alt=card.dataset.name+' concept art';document.querySelector('#dialog-title').textContent=card.dataset.name;document.querySelector('#dialog-description').textContent=card.dataset.description;dialog.showModal()}));dialog.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>dialog.close()));dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+
+/* Native sharing on supported devices; copy a share-ready caption elsewhere. */
+const shareChueca=document.querySelector('#share-chueca');
+const shareStatus=document.querySelector('#share-status');
+if(shareChueca && shareStatus){
+  const shareData={title:'Chueca vs. the World',text:'Five pounds of fearlessness. #ChuecaChihuahua',url:'https://chuecachihuahua.com/'};
+  const shareText=shareData.text+' '+shareData.url;
+  let shareReset;
+  function shareFeedback(message,label){
+    clearTimeout(shareReset);
+    shareStatus.textContent=message;
+    shareChueca.textContent=label;
+    shareReset=setTimeout(()=>{shareChueca.textContent='Share Chueca';shareStatus.textContent=''},3500);
+  }
+  shareChueca.hidden=false;
+  shareChueca.addEventListener('click',async()=>{
+    if(typeof navigator.share==='function'){
+      try{await navigator.share(shareData);return}
+      catch(error){if(error.name==='AbortError')return}
+    }
+    try{
+      if(!navigator.clipboard || typeof navigator.clipboard.writeText!=='function')throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(shareText);
+      shareFeedback('Website link and hashtag copied to your clipboard.','Copied!');
+    }catch{
+      window.prompt('Copy this caption to share Chueca:',shareText);
+    }
+  });
+}

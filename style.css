@@ -62,3 +62,13 @@ dialog img{height:min(58vh,600px);object-fit:contain;background:#0b0a09}
  .partner-photos{gap:12px}
 }
 @media(min-width:761px){.meet{row-gap:45px}}
+
+/* Small social sharing link alongside the main hero actions. */
+.hashtag-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:15px}
+.hashtag-link{color:#f0b59f;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.hashtag-link:hover{color:#fff}
+#share-chueca{border:1px solid #8c7567;background:#181514a8;color:var(--paper);border-radius:3px;font-size:14px;font-weight:700;padding:6px 13px;min-height:42px}
+#share-chueca[hidden]{display:none}
+#share-chueca:hover{background:#332923}
+.share-status{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.hashtag-share{margin-top:14px}}
